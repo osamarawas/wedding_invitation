@@ -11,6 +11,7 @@ export const wedding = {
   bride: {
     ar: "شهد رواس",
     en: "Shahd Rawas",
+
     whatsapp: "963934203718",
   },
   groom: {
