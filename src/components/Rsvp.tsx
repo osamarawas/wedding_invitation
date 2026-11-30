@@ -30,13 +30,13 @@ export function Rsvp() {
         <h2 className="section-title display">{copy.rsvpTitle}</h2>
         <p className="rsvp-body">{copy.rsvpBody}</p>
         <div className="rsvp-actions">
-          <a className="btn" href={whatsappUrl(wedding.bride.whatsapp)} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon />
-            {copy.rsvpBride}
-          </a>
           <a className="btn" href={whatsappUrl(wedding.groom.whatsapp)} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon />
             {copy.rsvpGroom}
+          </a>
+          <a className="btn" href={whatsappUrl(wedding.bride.whatsapp)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon />
+            {copy.rsvpBride}
           </a>
         </div>
         <p className="footer-note display">{copy.footer}</p>

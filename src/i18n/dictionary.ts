@@ -116,7 +116,7 @@ export const dictionary: Record<Locale, Copy> = {
     rsvpButton: "التأكيد عبر واتساب",
     rsvpBride: "تأكيد للعروس",
     rsvpGroom: "تأكيد للعريس",
-    rsvpMessage: "السلام عليكم، أود تأكيد حضوري في حفل زفاف شهد رواس وفراس تركماني يوم 26 ديسمبر 2026.",
+    rsvpMessage: "السلام عليكم، أود تأكيد حضوري في حفل زفاف فراس تركماني وشهد رواس يوم 26 ديسمبر 2026.",
     whatsappPending: "سيُربط الزر برقمكم مباشرة عند إضافته",
     musicPlay: "تشغيل الموسيقى",
     musicPause: "إيقاف الموسيقى",
@@ -132,7 +132,7 @@ export const dictionary: Record<Locale, Copy> = {
     autoPlayLabel: "تشغيل الحركة التلقائية",
     footer: "بانتظار لقياكم",
     calendarLabel: "تقويم شهر الزفاف",
-    pageTitle: "زفاف شهد وفراس",
+    pageTitle: "زفاف فراس وشهد",
   },
   en: {
     invitedKicker: "A wedding celebration",
@@ -182,7 +182,7 @@ export const dictionary: Record<Locale, Copy> = {
     rsvpButton: "Confirm on WhatsApp",
     rsvpBride: "Confirm with the bride",
     rsvpGroom: "Confirm with the groom",
-    rsvpMessage: "Hello, I would like to confirm my attendance at the wedding of Shahd Rawas and Firas Turkmani on 26 December 2026.",
+    rsvpMessage: "Hello, I would like to confirm my attendance at the wedding of Firas Turkmani and Shahd Rawas on 26 December 2026.",
     whatsappPending: "This button will open your number directly once it is added",
     musicPlay: "Play music",
     musicPause: "Pause music",
@@ -198,7 +198,7 @@ export const dictionary: Record<Locale, Copy> = {
     autoPlayLabel: "Play automatic scrolling",
     footer: "Until the day we meet",
     calendarLabel: "Wedding month",
-    pageTitle: "Shahd & Firas",
+    pageTitle: "Firas & Shahd",
   },
 };
 

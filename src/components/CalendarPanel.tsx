@@ -32,8 +32,8 @@ export function CalendarPanel() {
   );
   const title =
     locale === "ar"
-      ? `حفل زفاف ${wedding.bride.ar} و${wedding.groom.ar}`
-      : `Wedding of ${wedding.bride.en} and ${wedding.groom.en}`;
+      ? `حفل زفاف ${wedding.groom.ar} و${wedding.bride.ar}`
+      : `Wedding of ${wedding.groom.en} and ${wedding.bride.en}`;
   const details = wedding.schedule
     .map((item) => `${formatEventTime(locale, item.hour, item.minute)} ${item[locale]}`)
     .join("\n");

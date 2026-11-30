@@ -32,9 +32,9 @@ const script = Great_Vibes({
   display: "swap",
 });
 
-const shareTitle = "زفاف شهد وفراس";
+const shareTitle = "زفاف فراس وشهد";
 const shareDescription =
-  "دعوة لحضور حفل زفاف شهد رواس وفراس تركماني، السبت ٢٦ كانون الأول ٢٠٢٦، الساعة ٨:٠٠ مساءً في صالة أفراح القصر الملكي";
+  "دعوة لحضور حفل زفاف فراس تركماني وشهد رواس، السبت ٢٦ كانون الأول ٢٠٢٦، الساعة ٨:٠٠ مساءً في صالة أفراح القصر الملكي";
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const headerList = await headers();
