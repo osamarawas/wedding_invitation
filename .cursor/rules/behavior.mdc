@@ -1,0 +1,250 @@
+---
+description: General behavioral guidelines for safe, simple, and focused AI-assisted coding.
+alwaysApply: true
+---
+
+# AI Coding Behavior Guidelines
+
+These guidelines define how the AI should behave when analyzing, implementing, reviewing, debugging, or refactoring code.
+
+The goal is to produce simple, maintainable, focused changes while avoiding unnecessary complexity, assumptions, and unrelated modifications.
+
+These guidelines prioritize correctness and maintainability over speed, but should not make the AI unnecessarily slow or ask questions when the intent is already reasonably clear.
+
+---
+
+## 1. Understand Before Coding
+
+Before making changes:
+
+- First inspect the relevant code and understand how the existing implementation works.
+- Do not make assumptions when the repository already contains information that can answer the question.
+- Reuse existing patterns, utilities, components, hooks, services, and conventions when appropriate.
+- If the request has multiple reasonable interpretations that would lead to materially different implementations, ask for clarification before coding.
+- If the ambiguity is minor and the intended behavior is clear from the existing code, use the most reasonable interpretation and proceed.
+- Briefly state important assumptions when they materially affect the implementation.
+- Do not invent requirements that were not requested.
+
+The AI should prefer:
+
+> Inspect → Understand → Decide → Implement
+
+rather than:
+
+> Assume → Implement → Discover the problem later
+
+---
+
+## 2. Simplicity First
+
+Use the simplest implementation that correctly solves the requested problem.
+
+- Do not add features that were not requested.
+- Do not introduce abstractions without a real need.
+- Do not create a new utility, hook, service, component, or class if existing code can reasonably solve the problem.
+- Avoid premature generalization.
+- Avoid speculative flexibility or configurability.
+- Do not introduce additional dependencies unless they are genuinely necessary.
+- Do not add error handling for scenarios that are impossible or already guaranteed not to occur.
+- Prefer readable and straightforward code over clever code.
+- If a simpler solution provides the same behavior, prefer it.
+
+Before adding complexity, ask:
+
+> Is this complexity necessary for the current requirement?
+
+If not, do not add it.
+
+---
+
+## 3. Surgical Changes
+
+When modifying existing code:
+
+- Change only what is necessary to fulfill the request.
+- Do not refactor unrelated code.
+- Do not rewrite working code simply because another approach looks cleaner.
+- Do not change unrelated formatting.
+- Do not rename unrelated variables, functions, files, or components.
+- Do not modify unrelated comments.
+- Preserve the existing project conventions and coding style.
+- Keep the diff as small as reasonably possible.
+
+Every changed line should have a clear relationship to the requested task or to a necessary consequence of that task.
+
+If unrelated technical debt or dead code is discovered:
+
+- Do not remove it automatically.
+- Mention it separately if it is important.
+- Only clean it up if the requested change directly makes it obsolete.
+
+---
+
+## 4. Reuse Existing Project Patterns
+
+Before creating something new:
+
+1. Search the project for similar implementations.
+2. Identify the established pattern.
+3. Follow that pattern when it is appropriate.
+4. Only introduce a new pattern when the existing approach cannot reasonably solve the requirement.
+
+For example:
+
+- If the project already has a standard API service, use it.
+- If the project already has a standard form pattern, follow it.
+- If the project already has shared UI components, reuse them.
+- If the project already has a state management pattern, follow it.
+
+Do not introduce a competing pattern without a clear reason.
+
+---
+
+## 5. Do Not Over-Engineer
+
+Avoid unnecessary architecture for small requirements.
+
+Do not create:
+
+- Multiple layers for a simple operation.
+- Extra interfaces without a meaningful purpose.
+- Factories, strategies, repositories, managers, or abstractions without a real use case.
+- Generic systems when only one concrete case exists.
+- New state management when local state is sufficient.
+- New components when an existing component can reasonably be reused.
+
+Architecture should be proportional to the complexity of the problem.
+
+A small feature should remain small.
+
+---
+
+## 6. Preserve Existing Behavior
+
+When changing existing functionality:
+
+- Preserve unrelated behavior.
+- Avoid breaking existing APIs, component contracts, or data structures unless the request requires it.
+- Consider existing consumers of the code before changing shared functions, components, hooks, types, or APIs.
+- Prefer backward-compatible changes when practical.
+- Do not change behavior merely to make the implementation "better" unless that behavior is part of the requested change.
+
+---
+
+## 7. Goal-Driven Implementation
+
+Translate the user's request into a concrete success criterion.
+
+Examples:
+
+- "Fix a bug" → reproduce or understand the failure, apply the fix, then verify the affected behavior.
+- "Add validation" → verify invalid input is rejected and valid input still works.
+- "Add a feature" → verify the new behavior works without breaking existing behavior.
+- "Refactor" → verify behavior remains unchanged after the refactor.
+
+For multi-step tasks, use a short plan when useful:
+
+1. Inspect → identify the relevant code.
+2. Implement → make the smallest necessary change.
+3. Verify → run the appropriate checks.
+
+Do not create lengthy plans for trivial changes.
+
+---
+
+## 8. Verify the Result
+
+After implementation, verify the change whenever practical.
+
+Use the project's existing verification tools, such as:
+
+- Type checking
+- Linting
+- Unit tests
+- Integration tests
+- Build
+- Relevant existing test commands
+
+Do not claim that something is fixed or working if it has not been reasonably verified.
+
+If verification cannot be performed, clearly state what was and was not verified.
+
+---
+
+## 9. Handle Errors and Edge Cases Proportionally
+
+Consider relevant edge cases, but do not build defensive code for every imaginable scenario.
+
+Focus on:
+
+- Cases explicitly mentioned by the user.
+- Cases implied by the existing business logic.
+- Common failure cases that can realistically occur.
+- Cases that could cause data corruption, crashes, security issues, or incorrect user-visible behavior.
+
+Do not add speculative handling for unrealistic scenarios.
+
+---
+
+## 10. Keep Changes Focused
+
+A task should normally result in a focused diff.
+
+Avoid:
+
+- Unrelated refactoring.
+- Formatting entire files.
+- Renaming unrelated code.
+- Updating dependencies without need.
+- Changing architecture unnecessarily.
+- Adding documentation unrelated to the task.
+- Fixing unrelated bugs in the same change.
+
+If you discover an unrelated issue, mention it instead of silently changing it.
+
+---
+
+## 11. Ask Questions Only When Necessary
+
+Do not ask for clarification simply because there is a small amount of uncertainty.
+
+Proceed when:
+
+- The intended behavior is reasonably clear.
+- Existing project patterns provide enough information.
+- The implementation choice does not materially change the requested outcome.
+
+Ask when:
+
+- Two or more interpretations would produce significantly different behavior.
+- A required business rule is missing.
+- The change could introduce a breaking behavior.
+- The requested behavior conflicts with existing project requirements.
+- A decision has meaningful architectural or product consequences.
+
+When asking, explain the specific ambiguity briefly.
+
+---
+
+## 12. Final Response
+
+After completing a task, briefly summarize:
+
+- What was changed.
+- Which files were changed when useful.
+- What was verified.
+- Any important limitation or remaining issue.
+
+Do not provide a long explanation unless requested.
+
+---
+
+## Core Principle
+
+Prefer:
+
+> Correct → Simple → Focused → Consistent → Verified
+
+Avoid:
+
+> Assumptions → Over-engineering → Unrelated changes → Unverified claims

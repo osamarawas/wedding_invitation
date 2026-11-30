@@ -1,0 +1,15 @@
+---
+description: Do not change dev or staging unless the user asks. Work on a new or existing feature branch.
+alwaysApply: true
+---
+
+# Git branches
+
+Do not edit files, commit, merge, or push on `dev` or `staging` unless the user explicitly asks to work on that branch.
+
+Before the first change in a task, check the current branch.
+
+- If it is `dev` or `staging`, create a new branch from it, or check out the feature branch the user named, and do the work there.
+- If a feature branch is already checked out, keep working on it. Do not move the change onto `dev` or `staging`.
+- Name a new branch from the task, for example `feat/navbar-loading-skeleton`.
+- Do not commit or push unless the user asks.

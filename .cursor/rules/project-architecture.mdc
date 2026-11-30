@@ -1,0 +1,627 @@
+---
+description: Project architecture, technology stack, coding conventions, and implementation rules for the ERP frontend.
+alwaysApply: true
+---
+
+# ERP Frontend Project Rules
+
+These rules define the project's architecture, technology choices, coding conventions, and implementation patterns.
+
+Follow the existing project architecture and conventions before introducing new patterns.
+
+Do not replace or redesign the architecture unless explicitly requested.
+
+---
+
+## 1. Project Overview
+
+This repository is an ERP frontend application built with:
+
+- Next.js 16
+- App Router
+- React 19
+- TypeScript with strict mode
+- Arabic and English internationalization
+- RTL support
+- Feature-based architecture
+- Redux Toolkit for global client state
+- TanStack React Query v5 for server state
+- Axios for HTTP communication
+- RSA/AES API encryption handled by the existing network layer
+
+The project uses `pnpm`.
+
+Do not introduce alternative technologies or architectural patterns without an explicit requirement.
+
+---
+
+## 2. Technology Stack
+
+### Framework
+
+- Next.js 16
+- App Router
+- React Server Components are enabled by default.
+- Use Client Components only when client-side functionality is required.
+
+### Language
+
+- TypeScript
+- `strict: true`
+- Never use `any`.
+- Prefer `unknown` with proper type narrowing when the type is genuinely unknown.
+
+### Package Manager
+
+Use:
+
+```bash
+pnpm
+```
+
+Do not use:
+npm
+yarn
+Do not introduce npm or yarn lockfiles.
+
+3. Styling and UI
+
+The project uses:
+
+Tailwind CSS v4
+shadcn/ui
+New York style
+Lucide icons
+
+Before creating a new UI component:
+
+Check whether an existing shared component can be reused.
+Follow the existing shadcn/ui patterns.
+Keep styling consistent with the existing application.
+
+Do not introduce another UI library unless explicitly requested.
+
+Do not create duplicate versions of existing shared components.
+
+4. State Management
+
+The project uses two different approaches for state:
+
+Redux Toolkit
+
+Use Redux for:
+
+Global client-side state
+State that must be shared across multiple unrelated parts of the application
+Persistent application state when explicitly required
+
+Do not use Redux for server state that is already handled by React Query.
+
+TanStack React Query
+
+Use React Query for:
+
+API/server state
+Fetching data
+Caching
+Mutations
+Loading and error states related to API requests
+
+Do not store API/server state in Redux unless there is a clear project-specific reason.
+
+5. API and Networking
+
+All API requests must use the existing apiClient.
+
+Location:
+src/core/network/axios.ts
+Do not:
+
+Create another Axios instance.
+Call Axios directly from feature components.
+Reimplement authentication logic.
+Reimplement encryption.
+Reimplement token refresh logic.
+
+The existing apiClient is responsible for concerns such as:
+
+Base URL handling
+Access token injection
+Empty-string stripping
+RSA/AES request encryption
+Response decryption
+Shared single-flight 401 token refresh
+
+Reuse this functionality instead of duplicating it.
+
+6. API Endpoints
+
+API endpoints must be defined centrally.
+
+Location:
+src/core/network/endpoints.ts
+Do not hard-code API endpoint strings inside components, hooks, or services.
+
+For dynamic routes, use functions.
+
+Example:
+GET_BY_ID: (id) => `/example/${id}`,
+When adding a new API endpoint:
+
+Add it to API_ENDPOINTS.
+Reference the constant from the service.
+Do not duplicate the endpoint string elsewhere. 7. Service Layer
+
+Each feature should contain a service responsible for API communication.
+
+Example:
+src/features/<feature>/services/<feature>Service.ts
+The service should export a single service object containing async methods.
+Example:
+export const accountingService = {
+async list(): Promise<ApiResponse<unknown>> {
+const { data } = await apiClient.get<ApiResponse<unknown>>(
+API_ENDPOINTS.ACCOUNTING.LIST,
+);
+
+    return data;
+
+},
+};
+
+Services:
+
+Call apiClient.
+Use API_ENDPOINTS.
+Return the appropriate ApiResponse<T> type.
+Do not contain React-specific logic.
+Do not contain React Query hooks.
+
+Paginated Responses
+
+When an endpoint returns pagination, type the response data as `{ items: T[]; pagination: PaginatedResponse }` using `PaginatedResponse` from `src/core/network/apiInterfaces.ts`.
+
+Do not redeclare the pagination fields (`page`, `pageSize`, `totalCount`, `totalPages`, `hasNextPage`, `hasPreviousPage`) inside a feature.
+
+Example:
+
+import { PaginatedResponse } from "@/src/core/network/apiInterfaces";
+
+export interface BranchesListResponse {
+items: BranchesListItem[];
+pagination: PaginatedResponse;
+}
+
+The service then returns `Promise<ApiResponse<BranchesListResponse>>`.
+
+React Query Hooks
+
+Feature-specific API hooks belong inside the feature's services directory.
+
+Use:
+
+services/
+├── queries/
+└── mutations/
+
+Call `useQuery` / `useMutation` from `@tanstack/react-query` directly.
+The hook's `queryFn` / `mutationFn` must call the feature service, not `apiClient`.
+
+Example:
+
+"use client";
+
+export function useAccountingList() {
+return useQuery({
+queryKey: [QUERY_KEYS.USEACCOUNTINGLIST, "list"],
+queryFn: () => accountingService.list(),
+retry: false,
+});
+} 9. Query Keys
+
+Query keys must be defined centrally.
+
+Location:
+
+src/core/network/queryKeysConstants.ts
+
+Do not create inline query-key strings throughout the application.
+
+When adding a new query:
+
+Add the appropriate key to QUERY_KEYS.
+Use the constant in the query hook.
+
+Avoid:
+
+queryKey: ["accounting-list"]
+
+when the project already provides a centralized query-key constant.
+
+10. Feature-Based Architecture
+
+Business functionality belongs inside:
+
+src/features/
+
+Each feature should remain as self-contained as reasonably possible.
+
+Expected structure:
+
+src/features/<feature>/
+
+├── components/
+├── config/
+├── hooks/
+├── helpers/
+├── redux/
+├── services/
+│ ├── queries/
+│ └── mutations/
+├── types/
+└── enums/
+
+Not every feature must contain every folder.
+
+Only create a folder when it is actually needed.
+
+Do not create empty or unnecessary architectural layers.
+
+11. Feature Components
+
+Feature-specific React components belong in:
+
+src/features/<feature>/components/
+
+Shared reusable components belong in the appropriate shared/core component locations.
+
+Before creating a new component:
+
+Search for an existing component.
+Determine whether it can be reused.
+Extend or compose an existing component when appropriate.
+Create a new component only when there is a meaningful reason.
+
+Avoid duplicate components that solve the same problem.
+
+12. Forms
+
+Forms use:
+
+react-hook-form
+Zod
+@hookform/resolvers
+
+Form definitions belong in:
+
+src/features/<feature>/config/
+
+Use the project's existing DynamicForm<T> pattern.
+
+Reference implementation:
+
+src/features/auth/login/config/loginConfig.ts
+
+Follow the existing project pattern rather than creating a different form architecture.
+
+Validation schemas should be defined alongside the relevant form configuration when appropriate.
+
+In DynamicForm<T> field definitions:
+
+- When a field is required, set `required: true` on its definition (it is passed through `useRenderField` to the field component). The validation itself still belongs in the Zod schema, so keep the two in sync: every field that is required in the schema gets `required: true`, and optional fields do not.
+
+13. Internationalization
+
+The application supports:
+
+Arabic
+English
+RTL
+
+Use:
+
+next-intl
+
+User-facing text must not be hard-coded directly into components.
+
+Use translation keys.
+
+Translations must exist in both:
+
+src/shared/messages/en/
+src/shared/messages/ar/
+
+When adding a user-facing string:
+
+Add the translation key.
+Add the English translation.
+Add the Arabic translation.
+Use the translation key from the component.
+
+Do not add English-only or Arabic-only user-facing text.
+
+14. RTL and Layout
+
+The application supports RTL.
+
+Do not make assumptions that only work for left-to-right layouts.
+
+Prefer direction-agnostic layouts.
+
+Avoid hard-coded left/right positioning when logical CSS properties or existing project utilities can be used.
+
+Follow the existing project's RTL patterns.
+
+15. Routing
+
+All application routes live under:
+
+src/app/[locale]/
+
+Route groups:
+
+[locale]/
+├── (app)/
+└── (auth)/
+
+Use:
+
+src/core/routing/app_routes.ts
+
+for application route constants.
+
+Do not hard-code application route paths when an existing AppRoutes constant is available.
+
+Use the project's next-intl navigation helpers:
+
+src/core/i18n/navigation.ts
+
+Do not introduce another routing/navigation abstraction.
+
+16. Directory Responsibilities
+    src/app
+
+Next.js App Router routes, layouts, loading states, error states, and route handlers.
+
+src/core
+
+Cross-cutting infrastructure.
+
+Examples:
+
+Network
+Services
+Redux store
+Global slices
+Routing
+i18n
+Shared types
+Utilities
+Providers
+Configuration
+
+core must remain feature-agnostic.
+
+Do not place business-specific feature logic inside core.
+
+src/features
+
+Business-domain functionality.
+
+Examples:
+
+auth
+accounting
+users
+permissions
+...
+
+Feature-specific code should stay inside its feature whenever possible.
+
+src/shared
+
+Reusable application-level resources such as:
+
+Shared UI
+Shared fields
+Dialogs
+Messages
+Styles
+
+Do not move feature-specific business logic into shared.
+
+src/middlewares
+
+Application middleware such as:
+
+Authentication
+Internationalization
+Route handling 17. Redux Rules
+
+Feature-specific Redux slices belong inside:
+
+src/features/<feature>/redux/
+
+Global cross-feature state belongs inside:
+
+src/core/slices/
+
+Use Redux Toolkit and createSlice.
+
+When adding a new reducer:
+
+Create the slice following the existing pattern.
+Register it in the appropriate store.
+Avoid storing server state that should be handled by React Query.
+
+Do not introduce a second state-management solution.
+
+18. Client Components
+
+Use:
+
+"use client";
+
+only when required by client-side functionality.
+
+Examples include files using:
+
+React state/effects
+React Query hooks
+Redux hooks
+react-hook-form hooks
+Browser APIs
+Other client-only APIs
+
+Do not add "use client" to every component by default.
+
+Prefer Server Components when client functionality is not required.
+
+19. TypeScript Rules
+
+TypeScript must remain strongly typed.
+
+Never use:
+
+any
+
+unless explicitly required and approved.
+
+Prefer:
+
+unknown
+
+with proper narrowing when the actual type cannot be known.
+
+Avoid unnecessary type assertions:
+
+as SomeType
+
+Do not use type assertions to hide genuine type problems.
+
+Prefer fixing the underlying type definition.
+
+Reuse existing interfaces, DTOs, and types before creating duplicates.
+
+20. Naming Conventions
+
+Follow the existing naming conventions.
+
+Files
+
+Use camelCase for utility/service/hook files:
+
+accountingService.ts
+useLoginForm.ts
+queryKeysConstants.ts
+React Components
+
+Use PascalCase:
+
+UserTable.tsx
+LoginForm.tsx
+Constants
+
+Use appropriate uppercase constant names:
+
+API_ENDPOINTS
+QUERY_KEYS
+
+Do not rename existing files or symbols unless required by the task.
+
+21. Dependency Rules
+
+Do not add a dependency unless:
+
+The requirement genuinely needs it.
+Existing project functionality cannot reasonably solve the problem.
+The dependency is compatible with the current stack.
+
+Before installing a package, check whether the project already provides an equivalent solution.
+
+Do not introduce:
+
+Another HTTP client
+Another state manager
+Another form library
+Another UI library
+Another i18n library
+Another data-fetching library
+
+without an explicit requirement.
+
+22. Architecture Changes
+
+Do not change the project's architecture during a normal feature or bug-fix task.
+
+For example, do not:
+
+Move entire directories.
+Introduce a new architectural pattern.
+Replace Redux with another state manager.
+Replace React Query.
+Replace Axios.
+Introduce a repository/use-case/domain layer unnecessarily.
+Reorganize all features.
+
+If the requested task genuinely requires an architectural change:
+
+Explain why the existing architecture cannot reasonably support it.
+Describe the proposed change briefly.
+Make the smallest architectural change necessary. 23. Reuse Before Creating
+
+Before creating new code, search the repository for:
+
+Similar components
+Existing hooks
+Existing services
+Existing API patterns
+Existing types
+Existing utilities
+Existing validation schemas
+Existing UI components
+
+Prefer consistency with existing code over introducing a theoretically cleaner pattern.
+
+24. What Not To Do
+
+Do not:
+
+Create a second Axios instance.
+Bypass apiClient.
+Reimplement encryption.
+Reimplement token refresh.
+Hard-code API endpoints.
+Hard-code application routes when constants exist.
+Hard-code query keys when centralized constants exist.
+Use any.
+Add user-facing strings without Arabic and English translations.
+Introduce unnecessary dependencies.
+Create unnecessary abstractions.
+Move feature-specific code into core.
+Move feature-specific business logic into shared.
+Introduce a competing architecture.
+Refactor unrelated code during a feature or bug fix. 25. Verification
+
+Before finishing a change, run the project's available verification commands when practical:
+
+pnpm lint
+pnpm build
+
+There is currently no configured test runner.
+
+Do not claim that the implementation is fully verified if these checks could not be run.
+
+If a command fails because of an unrelated pre-existing issue, distinguish that from failures caused by the current changes.
+
+26. Implementation Priority
+
+When making a decision, follow this priority:
+
+Explicit user requirement.
+Existing project architecture.
+Existing project conventions and patterns.
+These project rules.
+General best practices.
+
+Do not follow a generic best practice if it conflicts with an explicit project convention unless the user asks to change that convention.

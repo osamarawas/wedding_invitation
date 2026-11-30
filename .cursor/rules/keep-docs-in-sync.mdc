@@ -1,0 +1,43 @@
+---
+description: Update docs/CATALOG.md only when adding, renaming, or removing a shared/core component, hook, helper, or other reusable building block.
+alwaysApply: true
+---
+
+# Keep onboarding docs in sync
+
+Update `docs/CATALOG.md` **only** when a change adds, renames, moves, or removes a **general (reusable) building block** that lives in `src/core/` or `src/shared/`. For any other change, leave `CATALOG.md` untouched.
+
+## Files
+
+- `docs/CATALOG.md` — inventory of shared/core helpers, hooks, components, fields, dialogs, and services.
+- `README.md` — how a new developer starts, what to use / not use, and how to build a feature.
+
+Write all doc updates in **English**. Do not translate or rewrite existing content unless asked.
+
+## Update `docs/CATALOG.md` only when you add, rename, move, or delete
+
+- A shared component, field, dialog, or table wrapper under `src/shared/components/` (or `src/core/components/`)
+- A hook in `src/core/hooks/` or a reusable hook in `src/shared/`
+- A helper in `src/core/utils/` or a shared helper
+- A shared/core service in `src/core/services/`
+- A new `IFormField` type handled by `useRenderField`
+
+Add the export name, file path, and one-line purpose. Remove or rename the row if the code was removed or renamed.
+
+## Do not update `docs/CATALOG.md` for
+
+- New features or anything inside `src/features/` (components, hooks, services, helpers, types, Redux slices)
+- New app routes or sidebar entries
+- New `API_ENDPOINTS` entries, `QUERY_KEYS` entries, or translation keys/files
+- Bug fixes and refactors that do not change a shared/core public API
+- Formatting, comments, or copy tweaks
+- Temporary / WIP files not meant for reuse
+
+## Update `README.md` only when onboarding changes
+
+- A new required library, folder, or layer
+- A new mandatory step when building a feature (endpoint, query key, sidebar, translations, …)
+- A better live example than `auth/login` or Showcase
+- A new “use this / do not use that” rule
+
+Do not rewrite README for a normal component or helper; put those in `CATALOG.md`.
