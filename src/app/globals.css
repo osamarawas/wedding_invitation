@@ -131,7 +131,6 @@ img {
 }
 
 .decor,
-.silk,
 .petal,
 .mote,
 .intro-flower,
@@ -145,20 +144,6 @@ img {
 .timeline-pearl {
   pointer-events: none;
   user-select: none;
-}
-
-.silk {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background: url("/media/silk.jpg") center / cover no-repeat;
-  opacity: 0.2;
-  mix-blend-mode: multiply;
-}
-
-[data-theme="wine"] .silk {
-  opacity: 0.22;
-  mix-blend-mode: soft-light;
 }
 
 .petal,
@@ -302,7 +287,7 @@ main {
 .section,
 .hero {
   position: relative;
-  padding: clamp(72px, 10vh, 120px) 22px;
+  padding: clamp(40px, 6vh, 72px) 22px;
 }
 
 .section > .reveal,
@@ -417,7 +402,7 @@ html[lang="en"] .amp {
 }
 
 .section-title {
-  margin: 0 0 36px;
+  margin: 0 0 22px;
   text-align: center;
   font-size: clamp(34px, 5vw, 52px);
   font-weight: 400;
@@ -427,7 +412,7 @@ html[lang="en"] .amp {
   position: relative;
   max-width: 680px;
   margin-inline: auto;
-  padding: 64px 34px;
+  padding: 44px 28px;
   color: var(--frame);
   background: var(--card);
   box-shadow: var(--shadow);
@@ -962,7 +947,7 @@ html[lang="en"] .amp {
 
 .rsvp {
   text-align: center;
-  padding-bottom: 120px;
+  padding-bottom: 72px;
 }
 
 .rsvp-body {
@@ -1014,7 +999,6 @@ html[lang="en"] .amp {
 .hero-sparkle,
 .verse-garland,
 .verse-side,
-.verse-bunch,
 .count-bloom,
 .count-butterflies,
 .calendar-jewel,
@@ -1058,17 +1042,22 @@ html[lang="en"] .amp {
 }
 
 .hero-feathers {
-  width: min(168px, 20vw);
-  right: -1vw;
-  top: 12vh;
+  width: min(200px, 34vw);
+  left: 50%;
+  right: auto;
+  top: 46%;
+  transform: translate(-50%, -50%);
   opacity: 0.92;
 }
 
 .hero-sparkle {
-  width: min(230px, 28vw);
-  right: -2vw;
-  bottom: 4vh;
-  opacity: 0.9;
+  width: min(250px, 40vw);
+  left: 50%;
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -46%);
+  opacity: 0.88;
 }
 
 .verse-side {
@@ -1083,9 +1072,17 @@ html[lang="en"] .amp {
 .verse-garland {
   display: block;
   width: min(460px, 86%);
-  margin: 0 auto 8px;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center top;
+  margin: 0 auto -10px;
   position: relative;
   z-index: 1;
+}
+
+.verse-section {
+  padding-top: 24px;
+  padding-bottom: 28px;
 }
 
 .count-bloom {
@@ -1100,14 +1097,6 @@ html[lang="en"] .amp {
   position: absolute;
   width: min(150px, 20vw);
   right: -16px;
-  bottom: 8px;
-  z-index: 0;
-}
-
-.verse-bunch {
-  position: absolute;
-  width: min(150px, 20vw);
-  right: -12px;
   bottom: 8px;
   z-index: 0;
 }
@@ -1176,11 +1165,20 @@ html[lang="en"] .amp {
 }
 
 @media (max-width: 800px) {
+  .section {
+    padding: 28px 18px;
+  }
+
+  .hero {
+    padding-top: 84px;
+    padding-bottom: 28px;
+  }
+
   .hero-branch {
-    width: 240px;
-    left: -48px;
+    width: 118px;
+    left: -62px;
     right: auto;
-    top: 48px;
+    top: 64px;
   }
 
   .hero-fog {
@@ -1190,15 +1188,20 @@ html[lang="en"] .amp {
   }
 
   .hero-feathers {
-    width: 110px;
-    right: -16px;
-    top: 96px;
+    width: 130px;
+    left: 50%;
+    right: auto;
+    top: 48%;
+    transform: translate(-50%, -50%);
   }
 
   .hero-sparkle {
-    width: 90px;
-    right: 4px;
-    bottom: 20px;
+    width: 160px;
+    left: 50%;
+    right: auto;
+    top: 52%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
   }
 
   .verse-side {
@@ -1207,7 +1210,6 @@ html[lang="en"] .amp {
 
   .count-bloom,
   .count-butterflies,
-  .verse-bunch,
   .timeline-petals,
   .gather-feathers,
   .gather-sakura,
@@ -1636,11 +1638,15 @@ html[lang="en"] .letter-title {
 
 @media (min-width: 800px) {
   .gallery-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .gallery-item:nth-child(3n + 2) {
-    margin-top: 42px;
+  .gallery-item:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+
+  .gallery-item:nth-child(even) {
+    grid-column: 4 / span 2;
   }
 
   .map-card {

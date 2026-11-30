@@ -29,7 +29,6 @@ export const wedding = {
   mapsUrl: "https://maps.app.goo.gl/5UU9xAhXFVp8wKEB9",
   photos: [
     { src: "/media/blossoms.png", alt: { ar: "صورة تجريبية، أزهار وردية", en: "Trial image, pink blossoms" } },
-    { src: "/media/silk.jpg", alt: { ar: "صورة تجريبية، قماش حريري", en: "Trial image, silk cloth" } },
     { src: "/media/bow.png", alt: { ar: "صورة تجريبية، فيونكة", en: "Trial image, silk bow" } },
     { src: "/media/envelope.jpg", alt: { ar: "صورة تجريبية، ظرف الدعوة", en: "Trial image, invitation envelope" } },
     { src: "/media/pearl-flowers.png", alt: { ar: "صورة تجريبية، أزهار لؤلؤية", en: "Trial image, pearl flowers" } },

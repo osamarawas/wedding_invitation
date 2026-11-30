@@ -11,7 +11,6 @@ export function Verse() {
   return (
     <section className="section verse-section">
       <img className="verse-garland" src="/media/floral-garland.png" alt="" />
-      <img className="verse-bunch" src="/media/blossom-bunch.png" alt="" />
       <img className="verse-side" src="/media/rose-butterfly.png" alt="" />
       <Reveal>
         <Frame>

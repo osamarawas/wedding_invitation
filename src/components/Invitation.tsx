@@ -21,14 +21,13 @@ function InvitationView() {
     if (!opened || !auto || reduced) return;
     let frame = 0;
     let alive = true;
-    const stop = () => {
-      alive = false;
-      window.cancelAnimationFrame(frame);
-      setAuto(false);
+    let pausedUntil = 0;
+    const pause = () => {
+      pausedUntil = Date.now() + 1600;
     };
     const onKey = (event: KeyboardEvent) => {
       if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
-        stop();
+        pause();
       }
     };
     const tick = () => {
@@ -39,21 +38,23 @@ function InvitationView() {
         setAuto(false);
         return;
       }
-      window.scrollBy(0, 0.85);
+      if (Date.now() >= pausedUntil) {
+        window.scrollBy(0, 0.85);
+      }
       frame = window.requestAnimationFrame(tick);
     };
     const start = window.setTimeout(() => {
       frame = window.requestAnimationFrame(tick);
     }, 1400);
-    window.addEventListener("wheel", stop, { passive: true });
-    window.addEventListener("touchmove", stop, { passive: true });
+    window.addEventListener("wheel", pause, { passive: true });
+    window.addEventListener("touchmove", pause, { passive: true });
     window.addEventListener("keydown", onKey);
     return () => {
       alive = false;
       window.clearTimeout(start);
       window.cancelAnimationFrame(frame);
-      window.removeEventListener("wheel", stop);
-      window.removeEventListener("touchmove", stop);
+      window.removeEventListener("wheel", pause);
+      window.removeEventListener("touchmove", pause);
       window.removeEventListener("keydown", onKey);
     };
   }, [opened, auto, reduced, setAuto]);

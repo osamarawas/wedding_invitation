@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Amiri, Cormorant_Garamond, Great_Vibes, Tajawal } from "next/font/google";
 import "./globals.css";
 
@@ -32,15 +32,40 @@ const script = Great_Vibes({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "زفاف شهد وفراس",
-  description: "دعوة لحضور حفل زفاف شهد رواس وفراس تركماني",
-};
+const shareTitle = "زفاف شهد وفراس";
+const shareDescription =
+  "دعوة لحضور حفل زفاف شهد رواس وفراس تركماني، السبت ٢٦ كانون الأول ٢٠٢٦، الساعة ٨:٠٠ مساءً في صالة أفراح القصر الملكي";
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const headerList = await headers();
+  const host = (headerList.get("x-forwarded-host") ?? headerList.get("host") ?? "localhost:3001")
+    .split(",")[0]
+    .trim();
+  const forwardedProto = headerList.get("x-forwarded-proto")?.split(",")[0].trim();
+  const proto = forwardedProto || (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
+  const origin = `${proto}://${host}`;
+  const image = `${origin}/share.jpg`;
+
   return (
     <html lang="ar" dir="rtl" data-theme="ivory" suppressHydrationWarning>
       <head>
+        <title>{shareTitle}</title>
+        <meta name="description" content={shareDescription} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="ar_AR" />
+        <meta property="og:site_name" content={shareTitle} />
+        <meta property="og:title" content={shareTitle} />
+        <meta property="og:description" content={shareDescription} />
+        <meta property="og:url" content={origin} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={shareTitle} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={shareTitle} />
+        <meta name="twitter:description" content={shareDescription} />
+        <meta name="twitter:image" content={image} />
         <script
           dangerouslySetInnerHTML={{
             __html:

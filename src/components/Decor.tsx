@@ -18,7 +18,6 @@ const motes = [
 export function Decor() {
   return (
     <div className="decor" aria-hidden="true">
-      <div className="silk" />
       {petals.map((petal) => (
         <span
           key={`${petal.start}-${petal.delay}`}
