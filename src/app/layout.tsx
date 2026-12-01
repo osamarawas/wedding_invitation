@@ -41,7 +41,7 @@ const script = Great_Vibes({
 
 const shareTitle = "زفاف فراس وشهد";
 const shareDescription =
-  "دعوة لحضور حفل زفاف فراس تركماني وشهد رواس، السبت ٢٦ كانون الأول ٢٠٢٦، الساعة ٨:٠٠ مساءً في صالة أفراح القصر الملكي";
+  "دعوة لحضور حفل زفاف فراس تركماني وشهد رواس، السبت ٢٦ كانون الأول ٢٠٢٦، الساعة ٧:٠٠ مساءً في صالة أفراح القصر الملكي";
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const headerList = await headers();

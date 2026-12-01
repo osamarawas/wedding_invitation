@@ -10,7 +10,14 @@ export type Copy = {
   envelopeKicker: string;
   envelopeTitle: string;
   tapHere: string;
-  withLove: string;
+  nightJoy: string;
+  honoured: string;
+  godWilling: string;
+  dayWord: string;
+  corresponding: string;
+  hourWord: string;
+  eveningWord: string;
+  gregorianMark: string;
   honourInvite: string;
   theirChildren: string;
   countdownTitle: string;
@@ -83,7 +90,14 @@ export const dictionary: Record<Locale, Copy> = {
     envelopeKicker: "بكل الود",
     envelopeTitle: "دعوة زفاف",
     tapHere: "اضغط هنا",
-    withLove: "بكل حب ومودة يتشرف",
+    nightJoy: "في ليلة يتكلّلها الفرح والسرور",
+    honoured: "يتشرف",
+    godWilling: "وذلك بمشيئة الله تعالى",
+    dayWord: "يوم",
+    corresponding: "الموافق",
+    hourWord: "الساعة",
+    eveningWord: "مساءً",
+    gregorianMark: "م",
     honourInvite: "يتشرفان بدعوتكم لحضور حفل زفاف",
     theirChildren: "ولديهما",
     countdownTitle: "العدّ التنازلي",
@@ -154,7 +168,14 @@ export const dictionary: Record<Locale, Copy> = {
     envelopeKicker: "With love",
     envelopeTitle: "Wedding Invitation",
     tapHere: "Tap here",
-    withLove: "With love and affection",
+    nightJoy: "On a night crowned with joy and happiness",
+    honoured: "are honoured",
+    godWilling: "God willing",
+    dayWord: "",
+    corresponding: "corresponding to",
+    hourWord: "",
+    eveningWord: "in the evening",
+    gregorianMark: "",
     honourInvite: "have the honour of inviting you to the wedding",
     theirChildren: "of their children",
     countdownTitle: "Counting the days",

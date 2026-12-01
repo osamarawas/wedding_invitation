@@ -1,12 +1,12 @@
 import type { Locale } from "@/i18n/dictionary";
 
 /**
- * Syrian Shami evening, beginning at 8:00 PM.
+ * Syrian Shami evening, from 7:00 PM until 11:00 PM.
  * Gallery images are trial decorations, not the couple's photographs.
  */
 export const wedding = {
-  startsAt: "2026-12-26T20:00:00+03:00",
-  endsAt: "2026-12-27T00:30:00+03:00",
+  startsAt: "2026-12-26T19:00:00+03:00",
+  endsAt: "2026-12-26T23:00:00+03:00",
   timeZone: "Asia/Riyadh",
   bride: {
     ar: "شهد رواس",
@@ -40,13 +40,10 @@ export const wedding = {
     { src: "/media/pearl-flowers.png", alt: { ar: "صورة تجريبية، أزهار لؤلؤية", en: "Trial image, pearl flowers" } },
   ],
   schedule: [
-    { hour: 20, minute: 0, ar: "استقبال المدعوين", en: "Welcoming the guests" },
-    { hour: 21, minute: 0, ar: "زفّة العريس", en: "The groom's zaffe" },
-    { hour: 21, minute: 30, ar: "زفّة العروس", en: "The bride's zaffe" },
-    { hour: 22, minute: 15, ar: "جلوس العروسين", en: "Seating the couple" },
-    { hour: 22, minute: 45, ar: "العشاء", en: "Dinner" },
-    { hour: 23, minute: 30, ar: "قص الكعكة", en: "Cutting the cake" },
-    { hour: 0, minute: 0, ar: "الدبكة والسهر", en: "Dabke and the evening" },
+    { hour: 19, minute: 0, ar: "استقبال المدعوين", en: "Welcoming the guests" },
+    { hour: 20, minute: 0, ar: "زفّة العريس", en: "The groom's zaffe" },
+    { hour: 20, minute: 30, ar: "زفّة العروس", en: "The bride's zaffe" },
+    { hour: 21, minute: 15, ar: "جلوس العروسين", en: "Seating the couple" },
   ],
 };
 
@@ -70,6 +67,51 @@ export function formatWeddingDate(locale: Locale, withWeekday: boolean) {
     year: "numeric",
     timeZone: wedding.timeZone,
   }).format(new Date(wedding.startsAt));
+}
+
+export function formatWeekday(locale: Locale) {
+  return new Intl.DateTimeFormat(localeTag(locale), {
+    weekday: "long",
+    timeZone: wedding.timeZone,
+  }).format(new Date(wedding.startsAt));
+}
+
+export function formatHijriDate(locale: Locale) {
+  const tag = locale === "ar" ? "ar-SA-u-ca-islamic-umalqura-nu-latn" : "en-GB-u-ca-islamic-umalqura";
+  return new Intl.DateTimeFormat(tag, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: wedding.timeZone,
+  }).format(new Date(wedding.startsAt));
+}
+
+export function formatGregorianDate(locale: Locale) {
+  return new Intl.DateTimeFormat(localeTag(locale), {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: wedding.timeZone,
+  }).format(new Date(wedding.startsAt));
+}
+
+export function formatEveningClock() {
+  const date = new Date(wedding.startsAt);
+  const hour24 = Number(
+    new Intl.DateTimeFormat("en-GB", {
+      hour: "numeric",
+      hourCycle: "h23",
+      timeZone: wedding.timeZone,
+    }).format(date),
+  );
+  const minute = Number(
+    new Intl.DateTimeFormat("en-GB", {
+      minute: "numeric",
+      timeZone: wedding.timeZone,
+    }).format(date),
+  );
+  const hour12 = hour24 % 12 || 12;
+  return minute === 0 ? String(hour12) : `${hour12}:${String(minute).padStart(2, "0")}`;
 }
 
 export function formatWeddingTime(locale: Locale) {

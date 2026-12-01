@@ -3,7 +3,13 @@
 import { Divider } from "@/components/Divider";
 import { Reveal } from "@/components/Reveal";
 import { useSite } from "@/components/SiteProvider";
-import { formatWeddingDate, wedding } from "@/config/wedding";
+import {
+  formatEveningClock,
+  formatGregorianDate,
+  formatHijriDate,
+  formatWeekday,
+  wedding,
+} from "@/config/wedding";
 import { dictionary } from "@/i18n/dictionary";
 
 export function Hero() {
@@ -17,7 +23,10 @@ export function Hero() {
       <img className="hero-feathers" src="/media/petals.png" alt="" />
       <img className="hero-sparkle" src="/media/sparkle.png" alt="" />
       <Reveal>
-        <p className="kliisha-preface display">{copy.withLove}</p>
+        <p className="kliisha-preface display">
+          <span>{copy.nightJoy}</span>
+          <span>{copy.honoured}</span>
+        </p>
         <p className="kliisha-families display">
           <span>{wedding.groom.family[locale]}</span>
           <span className="kliisha-waw">{locale === "ar" ? "و" : "&"}</span>
@@ -37,7 +46,24 @@ export function Hero() {
           </span>
         </h1>
         <Divider />
-        <p className="hero-date">{formatWeddingDate(locale, false)}</p>
+        <div className="kliisha-when">
+          <p>{copy.godWilling}</p>
+          <p className="kliisha-day display">
+            {copy.dayWord ? `${copy.dayWord} ${formatWeekday(locale)}` : formatWeekday(locale)}
+          </p>
+          <p className="kliisha-match">
+            <span className="display">{formatHijriDate(locale)}</span>
+            {` ${copy.corresponding} `}
+            <span>
+              {formatGregorianDate(locale)}
+              {copy.gregorianMark ? ` ${copy.gregorianMark}` : ""}
+            </span>
+          </p>
+          <p className="kliisha-hour display">
+            {copy.hourWord ? `${copy.hourWord} ` : ""}
+            {formatEveningClock()} {copy.eveningWord}
+          </p>
+        </div>
         <p className="kliisha-venue display">{wedding.venue[locale]}</p>
       </Reveal>
     </header>
