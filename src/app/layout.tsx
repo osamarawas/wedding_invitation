@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { Amiri, Cormorant_Garamond, Great_Vibes, Tajawal } from "next/font/google";
+import { Amiri, Aref_Ruqaa, Cormorant_Garamond, Great_Vibes, Tajawal } from "next/font/google";
 import "./globals.css";
 
 const amiri = Amiri({
@@ -7,6 +7,13 @@ const amiri = Amiri({
   weight: ["400", "700"],
   style: ["normal", "italic"],
   variable: "--font-amiri",
+  display: "swap",
+});
+
+const aref = Aref_Ruqaa({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  variable: "--font-aref",
   display: "swap",
 });
 
@@ -73,7 +80,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           }}
         />
       </head>
-      <body className={`${amiri.variable} ${tajawal.variable} ${cormorant.variable} ${script.variable}`}>
+      <body className={`${amiri.variable} ${aref.variable} ${tajawal.variable} ${cormorant.variable} ${script.variable}`}>
         {children}
       </body>
     </html>

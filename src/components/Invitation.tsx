@@ -64,10 +64,10 @@ function InvitationView() {
       <Decor />
       <Controls />
       <main id="invitation" inert={opened ? undefined : true}>
-        <Hero />
         <Verse />
-        <Countdown />
+        <Hero />
         <CalendarPanel />
+        <Countdown />
         <Timeline />
         <Gathering />
         <Gallery />

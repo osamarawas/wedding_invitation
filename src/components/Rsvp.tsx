@@ -39,6 +39,7 @@ export function Rsvp() {
             {copy.rsvpBride}
           </a>
         </div>
+        <p className="rsvp-apology">{copy.rsvpApology}</p>
         <p className="footer-note display">{copy.footer}</p>
       </Reveal>
     </section>

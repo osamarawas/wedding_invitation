@@ -1,3 +1,5 @@
+import { FlowLine } from "@/components/FlowLine";
+
 const petals = [
   { start: "6%", x: "24px", size: 14, delay: "0s", duration: "23s", opacity: 0.28 },
   { start: "18%", x: "-30px", size: 10, delay: "-6s", duration: "27s", opacity: 0.2 },
@@ -18,6 +20,7 @@ const motes = [
 export function Decor() {
   return (
     <div className="decor" aria-hidden="true">
+      <FlowLine />
       {petals.map((petal) => (
         <span
           key={`${petal.start}-${petal.delay}`}

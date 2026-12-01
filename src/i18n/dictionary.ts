@@ -9,6 +9,9 @@ export type Copy = {
   skip: string;
   envelopeKicker: string;
   envelopeTitle: string;
+  tapHere: string;
+  honourInvite: string;
+  theirChildren: string;
   countdownTitle: string;
   dayOne: string;
   dayTwo: string;
@@ -48,6 +51,7 @@ export type Copy = {
   rsvpButton: string;
   rsvpBride: string;
   rsvpGroom: string;
+  rsvpApology: string;
   rsvpMessage: string;
   whatsappPending: string;
   musicPlay: string;
@@ -77,6 +81,9 @@ export const dictionary: Record<Locale, Copy> = {
     skip: "تخطّي المقدمة",
     envelopeKicker: "بكل الود",
     envelopeTitle: "دعوة زفاف",
+    tapHere: "اضغط هنا",
+    honourInvite: "يتشرفان بدعوتكم لحضور حفل زفاف",
+    theirChildren: "ولديهما",
     countdownTitle: "العدّ التنازلي",
     dayOne: "يوم",
     dayTwo: "يومان",
@@ -114,8 +121,9 @@ export const dictionary: Record<Locale, Copy> = {
     rsvpTitle: "تأكيد الحضور",
     rsvpBody: "يسعدنا حضوركم ومشاركتكم فرحتنا. أرسلوا تأكيدكم عبر واتساب.",
     rsvpButton: "التأكيد عبر واتساب",
-    rsvpBride: "تأكيد للعروس",
-    rsvpGroom: "تأكيد للعريس",
+    rsvpBride: "اضغط لإرسال رسالة للعروس",
+    rsvpGroom: "اضغط لإرسال رسالة للعريس",
+    rsvpApology: "إذا أردتم الاعتذار، أخبرونا قبل 21/12",
     rsvpMessage: "السلام عليكم، أود تأكيد حضوري في حفل زفاف فراس تركماني وشهد رواس يوم 26 ديسمبر 2026.",
     whatsappPending: "سيُربط الزر برقمكم مباشرة عند إضافته",
     musicPlay: "تشغيل الموسيقى",
@@ -130,7 +138,7 @@ export const dictionary: Record<Locale, Copy> = {
     autoPlay: "تمرير",
     autoPauseLabel: "إيقاف الحركة التلقائية",
     autoPlayLabel: "تشغيل الحركة التلقائية",
-    footer: "بانتظار لقياكم",
+    footer: "وحضوركم يزيدنا الفرح والسرور",
     calendarLabel: "تقويم شهر الزفاف",
     pageTitle: "زفاف فراس وشهد",
   },
@@ -143,6 +151,9 @@ export const dictionary: Record<Locale, Copy> = {
     skip: "Skip the introduction",
     envelopeKicker: "With love",
     envelopeTitle: "Wedding Invitation",
+    tapHere: "Tap here",
+    honourInvite: "have the honour of inviting you to the wedding",
+    theirChildren: "of their children",
     countdownTitle: "Counting the days",
     dayOne: "Day",
     dayTwo: "Days",
@@ -180,8 +191,9 @@ export const dictionary: Record<Locale, Copy> = {
     rsvpTitle: "Kindly reply",
     rsvpBody: "We would be delighted to welcome you. Confirm your attendance on WhatsApp.",
     rsvpButton: "Confirm on WhatsApp",
-    rsvpBride: "Confirm with the bride",
-    rsvpGroom: "Confirm with the groom",
+    rsvpBride: "Tap to message the bride",
+    rsvpGroom: "Tap to message the groom",
+    rsvpApology: "If you wish to send your regrets, please tell us before 21 December",
     rsvpMessage: "Hello, I would like to confirm my attendance at the wedding of Firas Turkmani and Shahd Rawas on 26 December 2026.",
     whatsappPending: "This button will open your number directly once it is added",
     musicPlay: "Play music",
@@ -196,7 +208,7 @@ export const dictionary: Record<Locale, Copy> = {
     autoPlay: "Scroll",
     autoPauseLabel: "Pause automatic scrolling",
     autoPlayLabel: "Play automatic scrolling",
-    footer: "Until the day we meet",
+    footer: "Your presence adds to our joy",
     calendarLabel: "Wedding month",
     pageTitle: "Firas & Shahd",
   },

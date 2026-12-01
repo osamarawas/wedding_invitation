@@ -17,16 +17,27 @@ export function Hero() {
       <img className="hero-feathers" src="/media/petals.png" alt="" />
       <img className="hero-sparkle" src="/media/sparkle.png" alt="" />
       <Reveal>
-        <p className="kicker">{copy.invitedKicker}</p>
-        <p className="invite-line">{copy.invited}</p>
-        <h1 className="names display">
-          <span>{wedding.groom[locale]}</span>
-
-          <span className="amp">{locale === "ar" ? "و" : "&"}</span>
-          <span>{wedding.bride[locale]}</span>
+        <p className="kliisha-families display">
+          <span>{wedding.groom.family[locale]}</span>
+          <span className="kliisha-waw">{locale === "ar" ? "و" : "&"}</span>
+          <span>{wedding.bride.family[locale]}</span>
+        </p>
+        <p className="kliisha-invite">{copy.honourInvite}</p>
+        <p className="kliisha-children">{copy.theirChildren}</p>
+        <h1 className="kliisha-pair">
+          <span className="kliisha-person">
+            <span className="kliisha-title display">{wedding.groom.title[locale]}</span>
+            <span className="kliisha-name display">{wedding.groom.given[locale]}</span>
+          </span>
+          <span className="kliisha-amp">&</span>
+          <span className="kliisha-person">
+            <span className="kliisha-title display">{wedding.bride.title[locale]}</span>
+            <span className="kliisha-name display">{wedding.bride.given[locale]}</span>
+          </span>
         </h1>
         <Divider />
         <p className="hero-date">{formatWeddingDate(locale, false)}</p>
+        <p className="kliisha-venue display">{wedding.venue[locale]}</p>
       </Reveal>
     </header>
   );

@@ -11,12 +11,17 @@ export const wedding = {
   bride: {
     ar: "شهد رواس",
     en: "Shahd Rawas",
-
+    given: { ar: "شهد", en: "Shahd" },
+    title: { ar: "الانسة", en: "Miss" },
+    family: { ar: "آل رواس", en: "Rawas" },
     whatsapp: "963934203718",
   },
   groom: {
     ar: "فراس تركماني",
     en: "Firas Turkmani",
+    given: { ar: "فراس", en: "Firas" },
+    title: { ar: "الشاب", en: "Mr." },
+    family: { ar: "آل تركماني", en: "Turkmani" },
     whatsapp: "963956751267",
   },
   venue: {

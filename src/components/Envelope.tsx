@@ -46,6 +46,7 @@ export function Envelope({ onDone }: { onDone: () => void }) {
           <span className="env-pocket" />
           <span className="env-flap" />
           <img className="env-seal" src="/media/seal.png" alt="" />
+          <span className="env-tap">{copy.tapHere}</span>
         </button>
       </div>
     </div>
