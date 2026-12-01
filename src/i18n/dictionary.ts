@@ -10,6 +10,7 @@ export type Copy = {
   envelopeKicker: string;
   envelopeTitle: string;
   tapHere: string;
+  withLove: string;
   honourInvite: string;
   theirChildren: string;
   countdownTitle: string;
@@ -82,6 +83,7 @@ export const dictionary: Record<Locale, Copy> = {
     envelopeKicker: "بكل الود",
     envelopeTitle: "دعوة زفاف",
     tapHere: "اضغط هنا",
+    withLove: "بكل حب ومودة يتشرف",
     honourInvite: "يتشرفان بدعوتكم لحضور حفل زفاف",
     theirChildren: "ولديهما",
     countdownTitle: "العدّ التنازلي",
@@ -152,6 +154,7 @@ export const dictionary: Record<Locale, Copy> = {
     envelopeKicker: "With love",
     envelopeTitle: "Wedding Invitation",
     tapHere: "Tap here",
+    withLove: "With love and affection",
     honourInvite: "have the honour of inviting you to the wedding",
     theirChildren: "of their children",
     countdownTitle: "Counting the days",

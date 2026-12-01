@@ -377,6 +377,12 @@ html[lang="en"] .display {
   line-height: 1.2;
 }
 
+.kliisha-preface {
+  margin: 0 0 14px;
+  font-size: clamp(24px, 3.4vw, 36px);
+  line-height: 1.7;
+}
+
 .kliisha-families {
   display: flex;
   flex-wrap: wrap;

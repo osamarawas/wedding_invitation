@@ -17,6 +17,7 @@ export function Hero() {
       <img className="hero-feathers" src="/media/petals.png" alt="" />
       <img className="hero-sparkle" src="/media/sparkle.png" alt="" />
       <Reveal>
+        <p className="kliisha-preface display">{copy.withLove}</p>
         <p className="kliisha-families display">
           <span>{wedding.groom.family[locale]}</span>
           <span className="kliisha-waw">{locale === "ar" ? "و" : "&"}</span>
