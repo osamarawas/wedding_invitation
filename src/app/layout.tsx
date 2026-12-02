@@ -41,7 +41,7 @@ const script = Great_Vibes({
 
 const shareTitle = "زفاف فراس وشهد";
 const shareDescription =
-  "دعوة لحضور حفل زفاف فراس تركماني وشهد رواس، السبت ٢٦ كانون الأول ٢٠٢٦، الساعة ٧:٠٠ مساءً في صالة أفراح القصر الملكي";
+  "دعوة لحضور حفل زفاف فراس تركماني وشهد رواس، السبت ٢٦ كانون الأول ٢٠٢٦، الساعة ٧:٠٠ مساءً في زملكا - شارع الصالات - صالة القصر الملكي";
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const headerList = await headers();
@@ -76,7 +76,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var t=localStorage.getItem('wedding-theme');if(t==='ivory'||t==='wine')document.documentElement.dataset.theme=t;}catch(e){}",
+              "try{var t=localStorage.getItem('wedding-theme');if(t==='ivory'||t==='wine'||t==='blush'||t==='pearl')document.documentElement.dataset.theme=t;}catch(e){}",
           }}
         />
       </head>

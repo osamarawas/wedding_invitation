@@ -1,5 +1,6 @@
 "use client";
 
+import { languageSwitchEnabled } from "@/config/wedding";
 import { dictionary } from "@/i18n/dictionary";
 import { useSite } from "@/components/SiteProvider";
 
@@ -27,12 +28,29 @@ export function Controls() {
         />
         <button
           type="button"
-          className="icon-btn lang-btn"
-          aria-label={copy.langSwitch}
-          onClick={() => site.setLocale(nextLocale)}
-        >
-          {copy.langCode}
-        </button>
+          className="swatch blush"
+          aria-label={copy.themeBlush}
+          aria-pressed={site.theme === "blush"}
+          onClick={() => site.setTheme("blush")}
+        />
+        <button
+          type="button"
+          className="swatch pearl"
+          aria-label={copy.themePearl}
+          aria-pressed={site.theme === "pearl"}
+          onClick={() => site.setTheme("pearl")}
+        />
+        {/* Kept for a later bilingual release. Set languageSwitchEnabled to show it again. */}
+        {languageSwitchEnabled ? (
+          <button
+            type="button"
+            className="icon-btn lang-btn"
+            aria-label={copy.langSwitch}
+            onClick={() => site.setLocale(nextLocale)}
+          >
+            {copy.langCode}
+          </button>
+        ) : null}
       </div>
       <div className="control-group">
         <button

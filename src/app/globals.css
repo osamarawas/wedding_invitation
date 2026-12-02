@@ -41,6 +41,46 @@
   color-scheme: dark;
 }
 
+[data-theme="blush"] {
+  --bg: #fff1f4;
+  --bg-2: #f8dce3;
+  --ink: #5a2436;
+  --muted: #8d5568;
+  --accent: #d45d7a;
+  --accent-ink: #fff8fa;
+  --gold: #c9957a;
+  --line: rgba(212, 93, 122, 0.2);
+  --card: rgba(255, 248, 250, 0.82);
+  --shadow: 0 28px 60px rgba(160, 70, 100, 0.12);
+  --petal: #f3b8c8;
+  --env-face: #f3c5d0;
+  --env-deep: #e5a8b8;
+  --env-lining: #fff6f8;
+  --paper: #fffafb;
+  --frame: #d46a86;
+  color-scheme: light;
+}
+
+[data-theme="pearl"] {
+  --bg: #f6f5f3;
+  --bg-2: #e8e6e2;
+  --ink: #2a2a2a;
+  --muted: #6a6762;
+  --accent: #4e4a46;
+  --accent-ink: #faf9f7;
+  --gold: #b7aea4;
+  --line: rgba(78, 74, 70, 0.16);
+  --card: rgba(255, 255, 255, 0.8);
+  --shadow: 0 28px 60px rgba(42, 42, 42, 0.08);
+  --petal: #ddd8d2;
+  --env-face: #e4e0da;
+  --env-deep: #cdc8c1;
+  --env-lining: #faf9f7;
+  --paper: #ffffff;
+  --frame: #8d8680;
+  color-scheme: light;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -265,6 +305,16 @@ main {
   box-shadow: inset 0 0 0 1px rgba(255, 246, 242, 0.55);
 }
 
+.swatch.blush {
+  background: #f3c5d0;
+  box-shadow: inset 0 0 0 1px rgba(90, 36, 54, 0.35);
+}
+
+.swatch.pearl {
+  background: #f6f5f3;
+  box-shadow: inset 0 0 0 1px rgba(42, 42, 42, 0.35);
+}
+
 .swatch[aria-pressed="true"] {
   outline: 1.5px solid var(--gold);
   outline-offset: 3px;
@@ -326,7 +376,6 @@ main {
   place-items: center;
   text-align: center;
   padding-top: 120px;
-  overflow: hidden;
 }
 
 .kicker,
@@ -850,7 +899,7 @@ html[lang="en"] .amp {
 
 .fact-value {
   margin: 4px 0 0;
-  font-size: clamp(26px, 4vw, 36px);
+  font-size: clamp(26px, 4vw, 30px);
   color: var(--ink);
   line-height: 1.35;
 }
@@ -924,6 +973,7 @@ html[lang="en"] .amp {
 
 .map-copy .btn {
   margin-top: 16px;
+  min-width: 100%;
 }
 
 .gallery-empty {
@@ -1405,7 +1455,6 @@ html[lang="en"] .amp {
   bottom: -20px;
 }
 
-.verse-section,
 .timeline-section {
   overflow: hidden;
 }
@@ -1517,7 +1566,9 @@ html[lang="en"] .amp {
 }
 
 [data-theme="ivory"] .env-body,
-[data-theme="wine"] .env-body {
+[data-theme="wine"] .env-body,
+[data-theme="blush"] .env-body,
+[data-theme="pearl"] .env-body {
   background-image: url("/media/envelope.jpg");
   background-size: cover;
   background-position: 50% 74%;

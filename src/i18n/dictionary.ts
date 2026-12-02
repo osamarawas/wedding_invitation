@@ -68,6 +68,8 @@ export type Copy = {
   themeLabel: string;
   themeIvory: string;
   themeWine: string;
+  themeBlush: string;
+  themePearl: string;
   langSwitch: string;
   langCode: string;
   autoPause: string;
@@ -127,7 +129,7 @@ export const dictionary: Record<Locale, Copy> = {
     timeLabel: "الوقت",
     venueLabel: "المكان",
     locationTitle: "الموقع",
-    openMap: "افتح الموقع في خرائط جوجل",
+    openMap: "افتح الموقع",
     galleryTitle: "معرض الصور",
     galleryNote: "صور تجريبية إلى أن تصل صور الزفاف",
     galleryEmpty: "ستُضاف صور الزفاف هنا",
@@ -148,6 +150,8 @@ export const dictionary: Record<Locale, Copy> = {
     themeLabel: "المظهر",
     themeIvory: "المظهر الزهري",
     themeWine: "المظهر العنّابي",
+    themeBlush: "المظهر الوردي",
+    themePearl: "المظهر اللؤلؤي",
     langSwitch: "Switch to English",
     langCode: "EN",
     autoPause: "إيقاف",
@@ -226,6 +230,8 @@ export const dictionary: Record<Locale, Copy> = {
     themeLabel: "Theme",
     themeIvory: "Rose theme",
     themeWine: "Wine theme",
+    themeBlush: "Blush theme",
+    themePearl: "Pearl theme",
     langSwitch: "التبديل إلى العربية",
     langCode: "ع",
     autoPause: "Pause",

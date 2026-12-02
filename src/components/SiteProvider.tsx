@@ -10,9 +10,16 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { languageSwitchEnabled } from "@/config/wedding";
 import { dictionary, type Locale } from "@/i18n/dictionary";
 
-export type Theme = "ivory" | "wine";
+const themes = ["ivory", "wine", "blush", "pearl"] as const;
+
+export type Theme = (typeof themes)[number];
+
+function isTheme(value: string | null): value is Theme {
+  return themes.some((theme) => theme === value);
+}
 
 type SiteContextValue = {
   locale: Locale;
@@ -63,8 +70,9 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const storedTheme = localStorage.getItem("wedding-theme");
     const storedLocale = localStorage.getItem("wedding-locale");
-    const nextTheme: Theme = storedTheme === "wine" || storedTheme === "ivory" ? storedTheme : "ivory";
-    const nextLocale: Locale = storedLocale === "en" || storedLocale === "ar" ? storedLocale : "ar";
+    const nextTheme: Theme = isTheme(storedTheme) ? storedTheme : "ivory";
+    const nextLocale: Locale =
+      languageSwitchEnabled && (storedLocale === "en" || storedLocale === "ar") ? storedLocale : "ar";
     setTheme(nextTheme);
     setLocale(nextLocale);
     document.documentElement.dataset.theme = nextTheme;

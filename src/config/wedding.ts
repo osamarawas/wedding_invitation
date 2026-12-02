@@ -1,5 +1,8 @@
 import type { Locale } from "@/i18n/dictionary";
 
+/** Flip to true when the invitation is published in Arabic and English. */
+export const languageSwitchEnabled: boolean = false;
+
 /**
  * Syrian Shami evening, from 7:00 PM until 11:00 PM.
  * Gallery images are trial decorations, not the couple's photographs.
@@ -25,8 +28,8 @@ export const wedding = {
     whatsapp: "963956751267",
   },
   venue: {
-    ar: "صالة أفراح القصر الملكي",
-    en: "Al-Qasr Al-Malaki Wedding Hall",
+    ar: "زملكا - شارع الصالات - صالة القصر الملكي",
+    en: "Zamalka, Halls Street, Al-Qasr Al-Malaki Hall",
   },
   address: {
     ar: "",

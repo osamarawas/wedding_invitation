@@ -6,7 +6,6 @@ import { Controls } from "@/components/Controls";
 import { Countdown } from "@/components/Countdown";
 import { Decor } from "@/components/Decor";
 import { Envelope } from "@/components/Envelope";
-import { Gallery } from "@/components/Gallery";
 import { Gathering } from "@/components/Gathering";
 import { Hero } from "@/components/Hero";
 import { Rsvp } from "@/components/Rsvp";
@@ -70,7 +69,8 @@ function InvitationView() {
         <Countdown />
         <Timeline />
         <Gathering />
-        <Gallery />
+        {/* Gallery stays in the project and returns when the wedding photographs are ready. */}
+        {/* <Gallery /> */}
         <Rsvp />
       </main>
       {opened ? null : <Envelope onDone={completeIntro} />}
